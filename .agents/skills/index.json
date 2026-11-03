@@ -1,0 +1,24 @@
+{
+  "skills": [
+    {
+      "name": "setup-pagopa-env",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "slack-pagopa",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "gmail-imap",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "fellow-notes",
+      "version": "1",
+      "files": ["SKILL.md"]
+    }
+  ]
+}
