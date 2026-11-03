@@ -181,6 +181,32 @@ Breve descrizione del progetto, degli stakeholder e degli obiettivi.
 
 ---
 
+## 🔄 Come funziona il Refresh e la Cache delle risorse remote
+
+OpenCode V2 non interroga GitHub a ogni singolo messaggio inviato in chat, ma gestisce cache e aggiornamenti in modo intelligente in base al tipo di risorsa:
+
+### 1. `skills` via HTTP Catalog (`index.json`)
+- **Quando controlla il remoto:** al caricamento della configurazione del progetto (avvio di OpenCode su quel progetto), quando modifichi/salvi `opencode.jsonc`, oppure quando esegui manualmente il comando **`/reload`** nella TUI.
+- **Gestione della cache (`version`):** OpenCode scarica `index.json` e confronta il campo `"version"` di ogni skill con quello salvato nella sua cache locale:
+  - Se `"version"` **non è cambiato**, OpenCode usa la copia locale in cache senza riscaricare i file `SKILL.md`.
+  - Se modifichi una skill su GitHub, **ricordati sempre di incrementare `"version"`** (es. da `"1"` a `"2"`) dentro `.agents/skills/index.json` prima di fare `git push`. Al successivo avvio o `/reload`, OpenCode rileverà il cambio di versione e scaricherà il nuovo `SKILL.md`.
+  - *(Nota: la CDN di `raw.githubusercontent.com` può impiegare fino a ~5 minuti dopo un `git push` per propagare il file aggiornato).*
+
+### 2. `instructions` via URL HTTPS (`instructions/pagopa-shared.md`)
+- **Quando controlla il remoto:** viene scaricato **una volta al caricamento della configurazione** del progetto (con timeout di 5 secondi) o quando lanci **`/reload`**.
+- **Fallback offline:** non viene riscaricato a ogni prompt durante la sessione. Se GitHub è temporaneamente irraggiungibile, OpenCode mantiene in memoria l'ultima versione scaricata con successo.
+
+### 3. `references` via Git (`"repository": "lordkada/pagopa-agents"`)
+- **Quando fa `git fetch`:** se usi anche il blocco `references`, OpenCode mantiene un clone automatico in `~/.local/share/opencode/repos/github.com/lordkada/pagopa-agents` e controlla gli aggiornamenti in background quando avvii il progetto o invii un prompt, ma **al massimo una volta ogni 24 ore**.
+
+### In sintesi: checklist quando aggiorni questo repository
+1. Modifica o aggiungi le skill in `.agents/skills/<skill-id>/SKILL.md`.
+2. **Incrementa il campo `"version"`** della skill modificata dentro `.agents/skills/index.json`.
+3. Esegui `git commit` e `git push`.
+4. Se hai una sessione OpenCode già aperta su un altro progetto e vuoi recepire subito le modifiche senza riavviare, esegui **`/reload`** nella TUI di OpenCode (attendendo qualche minuto per l'aggiornamento della CDN di GitHub Raw).
+
+---
+
 ## 🛠️ Aggiungere nuove Skill a questo repository
 
 1. Crea una nuova cartella in `.agents/skills/<nuova-skill-id>/` (usa solo minuscole e trattini `kebab-case`).
