@@ -12,6 +12,9 @@ Le skill sono organizzate per **tipologia** (`integrations`, `product-management
 .
 ├── .agents/
 │   └── skills/
+│       ├── collaboration/                     # Skill trasversali di review e collaborazione
+│       │   ├── index.json                     # Catalogo HTTP per la categoria collaboration
+│       │   └── github-repo-review/SKILL.md    # Review completa su GitHub Web UI via Draft PR + export report
 │       ├── integrations/                      # Connettori verso tool aziendali PagoPA
 │       │   ├── index.json                     # Catalogo HTTP per la categoria integrations
 │       │   ├── setup-pagopa-env/SKILL.md      # Guida interattiva per creare e testare il file .env
@@ -42,6 +45,11 @@ Le skill sono organizzate per **tipologia** (`integrations`, `product-management
 ```
 
 ### Skill disponibili per categoria
+
+#### 🤝 `collaboration` (Collaborazione e Review)
+| ID Skill | Nome | Descrizione |
+| :--- | :--- | :--- |
+| `github-repo-review` | **GitHub Repo Review** | Imposta una review completa (codice, documentazione, Markdown) su GitHub Web UI tramite Draft PR su branch vuoto ed esporta i commenti in `review-report.md`. |
 
 #### 🔌 `integrations` (Connettori Aziendali PagoPA)
 | ID Skill | Nome | Descrizione |
@@ -102,6 +110,7 @@ Ogni categoria sotto `.agents/skills/<categoria>/` possiede il proprio file `ind
   "$schema": "https://opencode.ai/config.json",
   "skills": [
     // Includi le categorie di skill che ti servono in questo progetto:
+    "https://raw.githubusercontent.com/lordkada/pagopa-agents/main/.agents/skills/collaboration/",
     "https://raw.githubusercontent.com/lordkada/pagopa-agents/main/.agents/skills/integrations/",
     "https://raw.githubusercontent.com/lordkada/pagopa-agents/main/.agents/skills/product-management/"
   ],
